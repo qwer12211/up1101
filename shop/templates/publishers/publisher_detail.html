@@ -1,0 +1,26 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ publisher.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ publisher.name }}</h1>
+            <p><span class="label">Страна:</span> {{ publisher.country|default:"Не указана" }}</p>
+            {% if publisher.website %}
+                <p><span class="label">Сайт:</span> <a href="{{ publisher.website }}" target="_blank">{{ publisher.website }}</a></p>
+            {% endif %}
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'publisher_update_view' publisher.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'publisher_delete_view' publisher.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'publisher_list_view' %}" class="btn back">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

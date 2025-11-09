@@ -1,0 +1,28 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ supplier.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ supplier.name }}</h1>
+            {% if supplier.photo %}
+                <div class="item-photo mb-3">
+                    <img src="{{ supplier.photo.url }}" alt="{{ supplier.name }}" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;">
+                </div>
+            {% endif %}
+            <p><span class="label">Контактная информация:</span> {{ supplier.contact_info|default:"Не указана" }}</p>
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'supplier_update_view' supplier.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'supplier_delete_view' supplier.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'supplier_list_view' %}" class="btn back">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

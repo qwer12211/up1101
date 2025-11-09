@@ -1,0 +1,21 @@
+{% extends "base_user.html" %}
+{% load static %}
+
+{% block title_name %}
+    Заказ оформлен
+{% endblock %}
+
+{% block content %}
+    <div class="container py-5 text-center">
+        <div class="alert alert-success">
+            <h1>Заказ №{{ order.pk }} успешно оформлен!</h1>
+            <p class="lead">Спасибо за покупку, {{ order.buyer_firstname }}!</p>
+            <p>Мы свяжемся с вами в ближайшее время.</p>
+            
+            <div class="mt-4">
+                <a href="{% url 'book_list_view' %}" class="btn btn-primary">В каталог</a>
+                <a href="{% url 'general_view' %}" class="btn btn-outline-secondary">На главную</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

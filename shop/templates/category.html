@@ -1,0 +1,51 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Жанры — BookStore
+{% endblock %}
+
+{% block content %}
+    <main class="container py-5">
+        <h1 class="text-center mb-5">Жанры книг</h1>
+
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Фантастика</h5>
+                        <p class="card-text">Космос, магия, будущее</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 border-success">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Детектив</h5>
+                        <p class="card-text">Загадки и расследования</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 border-warning">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">Классика</h5>
+                        <p class="card-text">Вечные шедевры</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 border-danger">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger">Ужасы</h5>
+                        <p class="card-text">Страх и неизвестность</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'all_view' %}" class="btn btn-outline-primary">Все книги</a>
+        </div>
+    </main>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Подтверждение удаления подборки
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h2>Удалить подборку "{{ object.name }}"</h2>
+            <p>Вы уверены, что хотите удалить эту подборку? Книги в ней не удалятся.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="actions">
+                    <button type="submit" class="btn delete">Удалить</button>
+                    <a href="{% url 'collection_list_view' %}" class="btn cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

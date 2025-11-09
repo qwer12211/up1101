@@ -1,0 +1,43 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Поставщики книг
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Поставщики</h2>
+        {% if request.user.is_staff %}
+            <a href="{% url 'supplier_create_view' %}" class="btn top-btn">Добавить поставщика</a>
+        {% endif %}
+
+        <div class="row">
+            {% for supplier in suppliers %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        {% if supplier.photo %}
+                            <img src="{{ supplier.photo.url }}" class="card-img-top" alt="{{ supplier.name }}" style="height: 150px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">
+                                <a href="{% url 'supplier_detail_view' supplier.pk %}">{{ supplier.name }}</a>
+                            </h5>
+                            <p class="card-text text-muted small">
+                                {{ supplier.contact_info|default:"Контакты не указаны"|truncatewords:10 }}
+                            </p>
+                            <div class="mt-auto">
+                                {% if request.user.is_staff %}
+                                    <a href="{% url 'supplier_update_view' supplier.pk %}" class="btn btn-sm">Редактировать</a>
+                                    <a href="{% url 'supplier_delete_view' supplier.pk %}" class="btn btn-sm delete">Удалить</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Поставщиков пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Издательства
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Издательства</h2>
+        {% if request.user.is_staff %}
+            <a href="{% url 'publisher_create_view' %}" class="btn top-btn">Добавить издательство</a>
+        {% endif %}
+
+        <div class="row">
+            {% for publisher in publishers %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{% url 'publisher_detail_view' publisher.pk %}">{{ publisher.name }}</a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                {{ publisher.country|default:"Страна не указана" }}
+                                {% if publisher.website %}
+                                    <br><small><a href="{{ publisher.website }}" target="_blank">Перейти на сайт</a></small>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            {% if request.user.is_staff %}
+                                <a href="{% url 'publisher_update_view' publisher.pk %}" class="btn btn-sm">Редактировать</a>
+                                <a href="{% url 'publisher_delete_view' publisher.pk %}" class="btn btn-sm delete">Удалить</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Издательств пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

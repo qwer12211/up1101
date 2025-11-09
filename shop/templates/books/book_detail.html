@@ -1,0 +1,48 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ book.title }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ book.title }}</h1>
+            {% if book.cover %}
+                <div class="item-photo">
+                    <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="img-fluid">
+                </div>
+            {% endif %}
+            <p><span class="label">Автор:</span> {{ book.author }}</p>
+            <p><span class="label">Описание:</span> {{ book.description|default:"Нет описания" }}</p>
+            <p><span class="label">Цена:</span> {{ book.price }} ₽</p>
+            <p><span class="label">Год издания:</span> {{ book.publish_year|default:"Не указан" }}</p>
+            <p><span class="label">Страниц:</span> {{ book.pages|default:"Не указано" }}</p>
+            <p><span class="label">ISBN:</span> {{ book.isbn|default:"Не указан" }}</p>
+            <p><span class="label">Жанр:</span> {{ book.genre.name|default:"Без жанра" }}</p>
+            <p><span class="label">Подборка:</span> {{ book.collection.name|default:"Без подборки" }}</p>
+            <p><span class="label">Серия:</span> {{ book.series.name|default:"Без серии" }}</p>
+            <p><span class="label">Издательство:</span> {{ book.publisher.name|default:"Без издательства" }}</p>
+            <p><span class="label">Поставщик:</span> {{ book.supplier.name|default:"Без поставщика" }}</p>
+            <p><span class="label">В наличии:</span> {{ book.is_available|yesno:"Да,Нет" }}</p>
+            <p><span class="label">Добавлена:</span> {{ book.create_date|date:"d.m.Y H:i" }}</p>
+
+            {% if request.user.is_authenticated %}
+                <form method="POST" action="{% url 'basket_add' book.pk %}">
+                    {% csrf_token %}
+                    {{ form_basket }}
+                    <button type="submit" class="btn">Добавить в корзину</button>
+                </form>
+            {% endif %}
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'book_update_view' book.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'book_delete_view' book.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'book_list_view' %}" class="btn back">Назад к каталогу</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

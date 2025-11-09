@@ -1,0 +1,29 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {% if form.instance.pk %}Редактирование серии{% else %}Добавить серию{% endif %}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h2>{% if form.instance.pk %}Редактирование серии{% else %}Добавить серию{% endif %}</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.name.id_for_label }}">Название серии:</label>
+                    {{ form.name }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">Описание:</label>
+                    {{ form.description }}
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn">Сохранить</button>
+                    <a href="{% url 'series_list_view' %}" class="btn cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

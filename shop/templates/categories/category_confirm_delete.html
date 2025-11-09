@@ -1,0 +1,22 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Подтверждение удаления жанра
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h2>Удалить жанр "{{ object.name }}"</h2>
+            <p>Вы уверены, что хотите удалить этот жанр? Все книги в нём останутся, но потеряют связь с жанром.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="actions">
+                    <button type="submit" class="btn delete">Удалить</button>
+                    <a href="{% url 'category_list_view' %}" class="btn cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

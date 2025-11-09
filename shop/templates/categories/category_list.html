@@ -1,0 +1,40 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Жанры книг
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Жанры</h2>
+        {% if request.user.is_staff %}
+            <a href="{% url 'category_create_view' %}" class="btn top-btn">Добавить жанр</a>
+        {% endif %}
+
+        <div class="row">
+            {% for category in categories %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{% url 'category_detail_view' category.pk %}">{{ category.name }}</a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                {{ category.description|default:"Без описания"|truncatewords:15 }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            {% if request.user.is_staff %}
+                                <a href="{% url 'category_update_view' category.pk %}" class="btn btn-sm">Редактировать</a>
+                                <a href="{% url 'category_delete_view' category.pk %}" class="btn btn-sm delete">Удалить</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Жанров пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

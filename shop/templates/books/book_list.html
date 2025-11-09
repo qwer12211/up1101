@@ -1,0 +1,44 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Каталог книг
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Книги</h2>
+        {% if request.user.is_staff %}
+            <a href="{% url 'book_create_view' %}" class="btn top-btn">Добавить книгу</a>
+        {% endif %}
+
+        <div class="row">
+            {% for book in books %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}" class="card-img-top" alt="{{ book.title }}" style="height: 250px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-light text-center" style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-muted">Нет обложки</span>
+                            </div>
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><a href="{% url 'book_detail_view' book.pk %}">{{ book.title }}</a></h5>
+                            <p class="card-text"><small class="text-muted">Автор: {{ book.author }}</small></p>
+                            <p class="card-text"><strong>{{ book.price }} ₽</strong></p>
+                            <div class="mt-auto">
+                                {% if request.user.is_staff %}
+                                    <a href="{% url 'book_update_view' book.pk %}" class="btn btn-sm">Редактировать</a>
+                                    <a href="{% url 'book_delete_view' book.pk %}" class="btn btn-sm delete">Удалить</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Книг пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

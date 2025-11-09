@@ -1,0 +1,23 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ series.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ series.name }}</h1>
+            <p><span class="label">Описание:</span> {{ series.description|default:"Нет описания" }}</p>
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'series_update_view' series.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'series_delete_view' series.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'series_list_view' %}" class="btn back">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

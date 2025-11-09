@@ -1,0 +1,28 @@
+{% load static %}
+
+<header>
+    <div class="header-content">
+        <h1>Добро пожаловать в город читая</h1>
+        <p class="tagline">Твой любимый книжный магазин — тысячи историй ждут тебя!</p>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <a href="{% url 'general_view' %}" class="logo">Город читая</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'general_view' %}">Главная</a></li>
+            <li><a href="{% url 'company_view' %}">О нас</a></li>
+            <li><a href="{% url 'book_list_view' %}">Книги</a></li>
+            <li><a href="{% url 'basket_detail' %}">Корзина</a></li>
+            {% if request.user.is_authenticated %}
+                <li><a href="{% url 'logout_user' %}">Выйти</a></li>
+            {% else %}
+                <li><a href="{% url 'login_user' %}">Войти</a></li>
+                <li><a href="{% url 'registration_user' %}">Регистрация</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+

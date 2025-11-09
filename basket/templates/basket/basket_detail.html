@@ -1,0 +1,92 @@
+{% extends "base_user.html" %}
+{% load static %}
+
+{% block title_name %}
+    Ваша корзина
+{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <h1 class="mb-4">Корзина</h1>
+
+        {% if basket %}
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Обложка</th>
+                            <th>Книга</th>
+                            <th>Количество</th>
+                            <th>Цена за шт.</th>
+                            <th>Сумма</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in basket %}
+                            <tr>
+                                <td class="text-center">
+                                    {% if item.book.cover %}
+                                        <img src="{{ item.book.cover.url }}"
+                                             class="img-fluid rounded"
+                                             style="max-height: 80px; max-width: 60px; object-fit: cover;"
+                                             alt="{{ item.book.title }}">
+                                    {% else %}
+                                        <div class="bg-light text-muted d-flex align-items-center justify-content-center"
+                                             style="height: 80px; width: 60px; font-size: 12px;">
+                                            Нет обложки
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'book_detail_view' item.book.pk %}" class="text-decoration-none">
+                                        <strong>{{ item.book.title }}</strong><br>
+                                        <small class="text-muted">{{ item.book.author }}</small>
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    {{ item.quantity }} шт.
+                                </td>
+                                <td>{{ item.price }} ₽</td>
+                                <td><strong>{{ item.total_price }} ₽</strong></td>
+                                <td>
+                                    <a href="{% url 'basket_remove' item.book.pk %}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Удалить
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                        <!-- ИТОГО -->
+                        <tr class="table-success fw-bold">
+                            <td colspan="2">Итого:</td>
+                            <td>{{ basket|length }} шт.</td>
+                            <td colspan="2">{{ basket.get_total_price }} ₽</td>
+                            <td>
+                                <a href="{% url 'basket_clear' %}" class="btn btn-sm btn-danger">
+                                    Очистить
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+                <a href="{% url 'book_list_view' %}" class="btn btn-outline-success">
+                    Продолжить покупки
+                </a>
+               <a href="{% url 'basket_buy' %}" class="btn btn-primary">
+                    Оформить заказ
+                </a>
+            </div>
+
+        {% else %}
+            <div class="text-center py-5">
+                <h3>Корзина пуста</h3>
+                <p>Добавьте книги из <a href="{% url 'book_list_view' %}">каталога</a>.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Подтверждение удаления серии
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h2>Удалить серию "{{ object.name }}"</h2>
+            <p>Вы уверены, что хотите удалить эту серию? Книги в ней не удалятся.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="actions">
+                    <button type="submit" class="btn delete">Удалить</button>
+                    <a href="{% url 'series_list_view' %}" class="btn cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

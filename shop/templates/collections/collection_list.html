@@ -1,0 +1,40 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    Подборки книг
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>Подборки</h2>
+        {% if request.user.is_staff %}
+            <a href="{% url 'collection_create_view' %}" class="btn top-btn">Добавить подборку</a>
+        {% endif %}
+
+        <div class="row">
+            {% for collection in collections %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{% url 'collection_detail_view' collection.pk %}">{{ collection.name }}</a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                {{ collection.description|default:"Без описания"|truncatewords:15 }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            {% if request.user.is_staff %}
+                                <a href="{% url 'collection_update_view' collection.pk %}" class="btn btn-sm">Редактировать</a>
+                                <a href="{% url 'collection_delete_view' collection.pk %}" class="btn btn-sm delete">Удалить</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Подборок пока нет.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

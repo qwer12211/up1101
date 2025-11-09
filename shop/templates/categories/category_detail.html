@@ -1,0 +1,23 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ category.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ category.name }}</h1>
+            <p><span class="label">Описание:</span> {{ category.description|default:"Нет описания" }}</p>
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'category_update_view' category.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'category_delete_view' category.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'category_list_view' %}" class="btn back">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

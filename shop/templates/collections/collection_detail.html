@@ -1,0 +1,23 @@
+{% extends 'base_user.html' %}
+{% load static %}
+
+{% block title_name %}
+    {{ collection.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card">
+            <h1>{{ collection.name }}</h1>
+            <p><span class="label">Описание:</span> {{ collection.description|default:"Нет описания" }}</p>
+
+            <div class="actions">
+                {% if request.user.is_staff %}
+                    <a href="{% url 'collection_update_view' collection.pk %}" class="btn">Редактировать</a>
+                    <a href="{% url 'collection_delete_view' collection.pk %}" class="btn delete">Удалить</a>
+                {% endif %}
+                <a href="{% url 'collection_list_view' %}" class="btn back">Назад к списку</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
